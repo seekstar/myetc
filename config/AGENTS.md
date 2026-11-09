@@ -9,6 +9,12 @@
 
 - Do NOT hard-wrap paragraphs in Markdown. Write each paragraph as a single long line and let the renderer handle wrapping. Only use explicit line breaks for real structural breaks (new paragraph, list item, heading, code block, etc.).
 
+## 注释和文档不写历史
+
+代码持续修改，读者只能看到当前版本，看不到被删掉的实现。所以“以前是 X，现在改成 Y”“修复了旧实现的问题”这类表述没有信息价值。注释和文档写当前状态，比如写“用数组实现”，不要写成“不再用链表实现”。历史演进写在 commit message 和 git blame 里。唯一要写进注释和文档的历史相关内容是现役的版本兼容：旧格式的数据仍然存在，读者需要知道哪些格式还能打开、怎么迁移。
+
+测试同理，注释写测试固定了哪些行为。除非用户明确要求，否则不写它当初发现了哪个问题。
+
 ## Shell Environment
 
 The AI agent's shell is non-login and non-interactive, so `~/.profile` is not auto-sourced. Every shell command executed by the agent should be prefixed with `source ~/.profile &&` so that the correct toolchain and environment variables are loaded. Example: `source ~/.profile && gcc --version`
@@ -20,10 +26,6 @@ Do not place task files directly in the top level of `/tmp`. First create a priv
 ## Code Style: Self-Documenting Code
 
 Prefer self-documenting code over comments. Write comments only when they explain intent or context the code itself cannot convey (non-obvious rationale, invariants, trade-offs, references to issues, etc.). Do NOT write comments that merely restate what the code does.
-
-## Comments and Documentation Describe Present, Not History
-
-Comments and documentation describe current behavior and intent, not implementation history. Readers cannot see deleted or replaced code, so phrases like "previously X, now Y", "fixed: the old implementation did Z", or "to keep parity with the legacy logic" are noise. State the current contract positively ("single quotes are taken literally"), not as a contrast against a deleted version. History belongs in commit messages and git blame. This applies equally to tests: comment what behavior the test pins down, not which bug it once caught.
 
 ## Code Style: Preserve Existing Comments
 
