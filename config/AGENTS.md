@@ -15,6 +15,10 @@
 
 测试同理，注释写测试固定了哪些行为。除非用户明确要求，否则不写它当初发现了哪个问题。
 
+## 处理合并冲突
+
+用户一般会先把冲突都 `git add`，然后让你处理。你处理完不要 `git add`，方便用户 review。
+
 ## Shell Environment
 
 The AI agent's shell is non-login and non-interactive, so `~/.profile` is not auto-sourced. Every shell command executed by the agent should be prefixed with `source ~/.profile &&` so that the correct toolchain and environment variables are loaded. Example: `source ~/.profile && gcc --version`
