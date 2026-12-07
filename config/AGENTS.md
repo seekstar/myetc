@@ -1,5 +1,9 @@
 # Personal AGENTS.md (user-level, applies to all projects for this user)
 
+## 密钥
+
+访问令牌、密码之类的应该避免出现在上下文。如果你读到了，要告诉用户这个令牌或者密码泄漏了，需要轮换，除非是用户明确说了不用管，或者是写在SKILL或者代码里的只读的公共令牌/密码。
+
 ## 文档风格
 
 - 尽量别用破折号。可读性很差。注释也是。
