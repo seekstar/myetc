@@ -4,7 +4,7 @@
 
 访问令牌、密码之类的应该避免出现在上下文。如果你读到了，要告诉用户这个令牌或者密码泄漏了，需要轮换，除非是用户明确说了不用管，或者是写在SKILL或者代码里的只读的公共令牌/密码。
 
-## 文档风格
+## 文档
 
 - 尽量别用破折号。可读性很差。注释也是。
 - 尽量不要用编号列举，不然往里面插入要改后面所有的编号。尽量用 bullet。
@@ -12,6 +12,11 @@
 如果是新文档，采用如下风格。如果是已有文档，则按已有的风格。
 
 - Do NOT hard-wrap paragraphs in Markdown. Write each paragraph as a single long line and let the renderer handle wrapping. Only use explicit line breaks for real structural breaks (new paragraph, list item, heading, code block, etc.).
+
+- 有readme或者设计文档之类的文档的情况下，先改这些文档，改好之后尽快跟用户说一声文档可以review了，然后继续改代码，不用等用户回复。如果改代码的时候发现文档还可以调整，直接调整即可，不用再通知用户。
+- 同时有readme和设计文档时，一般readme只讲用法，设计放到设计文档里讲。
+
+- 尽量避免一个概念在第一次使用的时候未定义。如果为了可读性需要让一个概念提前出现，可以加一个链接指向定义处。
 
 ## 注释和文档不写历史
 
