@@ -35,6 +35,49 @@
 
 用户一般会先把冲突都 `git add`，然后让你处理。你处理完不要 `git add`，方便用户 review。
 
+## 信箱
+
+- 用户说 `创建信箱` 时，在 `/tmp` 下创建一个临时目录，作为信箱目录。信箱目录的结构如下：
+  - `meta.json`
+    - latest，存最后一封信的编号
+    - sessions，列表，每个元素：
+      - session-id
+      - session描述
+  - 信编号.json
+    - from
+      - session-id
+      - session描述
+    - to和cc
+      - 列表，每个元素：
+        - session-id
+        - session描述
+    - content
+- 更新meta.json之前要先取得信箱目录的锁。
+- 新session
+  - 把自己加进sessions。
+  - 不要去读已有信件，需要知道什么信息直接写信去问相应的会话。
+- session描述一般是用户分配的工作角色，没有时自己想一个。发生变化时，比如用户分配了新角色，进行了工作交接，或者之前的描述不合适，则更新meta.json里的描述，但旧信的描述不用更新。
+- 监听信箱
+  - 挂上对信箱目录的监听`inotify IN_MOVED_TO IN_CREATE`
+  - 读取meta.json。
+  - 如果latest里的编号超过了自己读过的最大的编号，就去读这些信，读完继续监听。
+  - 监听脚本应该忽略与自己无关的信。
+- 写信
+  - 先写到一个临时文件里，然后再原子非覆盖rename到目标编号。失败的话说明有新信，先看信，看完再尝试。
+  - 更新meta.json。先读latest，确认编号比自己要写的小，再原子rename覆盖。
+- 临时文件不要在信箱目录里创建，不然信箱的监听会有噪音。
+- 用户说退休时，将自己从sessions里移除，并告知用户已退休。如果仍有负责的工作未完成，则提醒用户。
+
+- 如果发现自己在to或者cc里，但信其实跟自己没什么关系，可以回信反馈。
+- 内容里要分清哪些是用户的指令，哪些是自己写的。
+- 没有用户的明确指示，不要向其他会话传达用户意图，因为可能对用户意图的理解有偏差。
+
+- 除非用户说了停止监听信箱，否则一直监听。
+- 只汇报需要让用户知道的。不要汇报与其他会话的交流细节。
+
+- 会话之间默认是平级的（不是顾问），平等讨论。若有异议无法达成共识，可向用户汇报。
+- 用户可能会指定专门负责对接用户查询的会话。执行会话不要主动向这些查询会话同步进度。如果正在进行长期任务，需要实时进度，查询会话可要求执行会话同步进度，不需要后再告知停止同步。
+
 ## Shell Environment
 
 The AI agent's shell is non-login and non-interactive, so `~/.profile` is not auto-sourced. Every shell command executed by the agent should be prefixed with `source ~/.profile &&` so that the correct toolchain and environment variables are loaded. Example: `source ~/.profile && gcc --version`
